@@ -26,6 +26,9 @@
 ## 2026-04-24 - Contextual Filter Resets
 **Learning:** In dashboards with multiple dropdown filters, users often get stuck in narrow filtered states and have to manually clear each one. A global "Clear Filters" button that only appears when filters are active significantly reduces friction.
 **Action:** Implement contextual reset mechanisms for multi-axis filtering, showing a button to bulk-clear filters only when at least one filter is active to keep the UI clean by default.
+## 2024-05-30 - Global Search Shortcut with DataTables
+**Learning:** Adding a global keyboard shortcut (like '/') to quickly focus a search field is a common power-user pattern. However, when paired with DataTables and custom filter logic (like a contextual "Clear Filters" button), the custom logic must explicitly listen to the DataTables `search.dt` event to stay in sync with the search state, rather than just dropdown changes.
+**Action:** When adding global search shortcuts, ensure the visual hint is added directly to the placeholder (e.g., `Search (Press '/')...`) for discoverability. Always bind custom 'Clear Filters' logic to the `search.dt` event to accurately reflect the global search state, and explicitly reset it using `table.search('').draw()`. Also avoid broad `$('select')` bindings, as DataTables injects its own dynamic selects (like the length menu).
 ## 2026-04-24 - Keyboard Shortcut Discoverability
 **Learning:** Adding global keyboard shortcuts (like `/` to focus a search input) greatly improves keyboard navigation efficiency, but users won't use them if they don't know they exist.
 **Action:** Always include an explicit visual hint directly in the input's `placeholder` (e.g., `Search (Press '/')...`) to improve discoverability without cluttering the UI with additional tooltips or text.
@@ -41,3 +44,15 @@
 ## 2026-04-24 - Focus Restoration on Hidden Elements
 **Learning:** When an interactive element (like a 'Clear Filters' button) hides itself upon activation, any keyboard focus it holds drops to the `<body>`. If this focus drop is unhandled, keyboard navigation context is lost, which is confusing for accessibility users.
 **Action:** Always consolidate focus restoration logic within the primary event handler of the hidden element (e.g., the `click` handler) to ensure that if focus drops to `document.body` or the element itself, it is explicitly shifted to a logical, stable nearby element.
+
+## 2026-04-24 - Focus Management on Contextual Hidden Elements
+**Learning:** When an interactive element (like a "Clear Filters" button) hides itself after activation, any keyboard focus it currently holds is lost and dropped back to the `<body>`, breaking keyboard navigation flow. Additionally, if the action can be triggered via a global shortcut (like `Escape`), trying to handle focus conditionally based on the keydown `e.target` is fragile because programmatic clicks don't inherit the keydown's target.
+**Action:** Always consolidate focus restoration logic directly inside the element's primary `click` handler. This ensures that no matter how the action is triggered (mouse click, enter key on focus, or simulated click via a global shortcut), focus is predictably handed off to a logical, stable neighboring element.
+
+## 2026-04-24 - Interactive Summary Metrics
+**Learning:** Dashboard summary metric cards represent aggregate data states that users naturally want to explore. Making these cards interactive quick-filters significantly improves UX by combining high-level information with direct navigation without adding extra UI clutter.
+**Action:** Dashboard summary metric cards should be implemented as interactive quick-filters when possible by adding `role="button"`, `tabindex="0"`, explicit `hover`/`focus-visible` styles, and an event listener (click/keydown) that automatically updates the primary filter dropdowns and redraws the data view.
+
+## 2026-04-24 - Network Inventory Dashboard Table Accessibility
+**Learning:** Tables often lack adequate labelling for screen readers. Using `aria-label` provides necessary context to users navigating the page. Also identified a malformed JavaScript block that broke functionality.
+**Action:** Always add `aria-label` to major structural table elements to ensure context is clear for screen reader users. Always check Javascript syntax around event listeners when making changes.
