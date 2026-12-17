@@ -391,6 +391,10 @@
             $('#inactiveCount').text(data.summary.status.find(s => s.status === 'Inactive')?.count || 0);
             $('#criticalCount').text(data.summary.priority.find(p => p.priority === 'Critical')?.count || 0);
             $('#highCount').text(data.summary.priority.find(p => p.priority === 'High')?.count || 0);
+            $('.summary-grid .card[role="button"]').each(function() {
+                const $card = $(this);
+                $card.attr('aria-label', `${$card.attr('aria-label')} (${$card.find('.value').text()} devices)`);
+            });
 
             const ports = [...new Set(data.devices.map(d => d.switchPort))].sort();
             const categories = [...new Set(data.devices.map(d => d.category))].sort();
