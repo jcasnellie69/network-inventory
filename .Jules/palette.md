@@ -48,3 +48,7 @@
 ## 2026-04-24 - Interactive Summary Metrics
 **Learning:** Dashboard summary metric cards represent aggregate data states that users naturally want to explore. Making these cards interactive quick-filters significantly improves UX by combining high-level information with direct navigation without adding extra UI clutter.
 **Action:** Dashboard summary metric cards should be implemented as interactive quick-filters when possible by adding `role="button"`, `tabindex="0"`, explicit `hover`/`focus-visible` styles, and an event listener (click/keydown) that automatically updates the primary filter dropdowns and redraws the data view.
+
+## 2026-04-24 - Network Inventory Dashboard Table Accessibility
+**Learning:** Tables often lack adequate labelling for screen readers. Using `aria-label` provides necessary context to users navigating the page. Also identified a malformed JavaScript block that broke functionality.
+**Action:** Always add `aria-label` to major structural table elements to ensure context is clear for screen reader users. Always check Javascript syntax around event listeners when making changes.
