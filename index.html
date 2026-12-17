@@ -471,7 +471,9 @@
                 $('#filterStatus, #filterPriority, #filterPort, #filterCategory').val('');
                 table.search('').draw();
                 updateClearFiltersBtn();
-                $('#filterStatus').focus();
+                if (document.activeElement === document.body || $(document.activeElement).is('#clearFiltersBtn')) {
+                    $('#filterStatus').focus();
+                }
             });
 
             // Global keyboard shortcut for search
